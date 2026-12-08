@@ -300,7 +300,7 @@
       requestAnimationFrame(() => { goTo(i >= 0 ? i : cur, true); sliders.forEach((s) => s.realign()); });
     } else {
       $$('.rise').forEach((el) => { el.classList.remove('rise', 'in'); el.style.transitionDelay = ''; });
-      requestAnimationFrame(() => pages[cur].scrollIntoView());
+      setTimeout(() => pages[cur].scrollIntoView({ behavior: 'instant' }), 80);
     }
   };
   pagedMq.addEventListener('change', applyMode);
