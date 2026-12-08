@@ -6,13 +6,21 @@
 <title>진혜정 — 신입 웹 개발자 포트폴리오</title>
 <meta name="description" content="측정해서 원인을 찾고, 고친 뒤 같은 방법으로 다시 확인하는 신입 웹 개발자 진혜정의 포트폴리오. Spring Boot·React 서비스 운영 기록과 보안 과제의 재현 가능한 검사를 정리했습니다.">
 <meta property="og:title" content="진혜정 — 신입 웹 개발자 포트폴리오">
-<meta property="og:description" content="추측하지 않고 측정해서 원인을 찾습니다.">
+<meta property="og:description" content="추측하지 않고 측정해서 원인을 찾습니다. 고친 뒤 같은 방법으로 다시 확인한 기록을 모았습니다.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://portfolio-ginye.vercel.app/">
+<meta property="og:image" content="https://portfolio-ginye.vercel.app/images/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://portfolio-ginye.vercel.app/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%232f5d8a'/%3E%3Ctext x='16' y='23' font-size='20' text-anchor='middle' fill='%23f4f2ee' font-family='sans-serif' font-weight='700'%3E%EC%A7%84%3C/text%3E%3C/svg%3E">
 <meta name="theme-color" content="#f4f2ee">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;700;900&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
 <script>document.documentElement.classList.add('js')</script>
-<link rel="stylesheet" href="styles.css?v=6">
+<link rel="stylesheet" href="styles.css?v=7">
 </head>
 <body id="top">
 
@@ -232,6 +240,8 @@ Authorization: Bearer &lt;로그아웃 전에 받은 토큰&gt;</code></pre>
           <h3>streaming-platform</h3>
           <p class="metric">수업 약 13명 사용</p>
           <p>방송·채팅·구독·후원·다시보기를 갖춘 라이브 스트리밍 웹 서비스입니다. Java 21, Spring Boot, React 19, MySQL로 만들었고 Claude Code와 함께 개발했습니다. 커밋 공동 저자 표기와 CLAUDE.md 규칙으로 AI 사용 범위를 기록했고, PR마다 테스트·스키마 검증·CodeQL·Docker 빌드가 도는 CI를 두었습니다. 저는 기능 방향 결정, 제보 수집, 측정 지시와 결과 확인, 운영 사이트 점검을 맡았습니다.</p>
+          <a class="btn" href="https://sp-web.vercel.app" target="_blank" rel="noopener">배포 화면 열기 ↗</a>
+          <p class="note">무료 호스팅이라 첫 접속은 서버가 깨어나는 데 30초 넘게 걸릴 수 있습니다.</p>
           <a class="btn" href="https://github.com/ginye28/streaming-platform" target="_blank" rel="noopener">GitHub 저장소 ↗</a>
         </div>
       </article>
@@ -335,7 +345,7 @@ Authorization: Bearer &lt;로그아웃 전에 받은 토큰&gt;</code></pre>
       <div class="about-grid">
         <div class="about-text">
           <p class="statement">추측하지 않고 측정해서 원인을 찾고, 고친 뒤 같은 방법으로 다시 확인합니다.</p>
-          <p>풀스택 과정에서 Spring Boot·MyBatis API와 React 화면을 만들었고, 개인 프로젝트 streaming-platform은 Claude Code와 함께 개발해 배포·운영했습니다. 이어서 SKT ALEPH 보안 과정에서 인증(Supabase Auth·RLS)과 패스키(WebAuthn)를 만들고, 막혀야 할 요청을 직접 보내 거절을 확인했습니다. 패스키 백업 상태를 측정한 논문(과제 10)도 썼습니다. 4인 팀 프로젝트 NEXUS WORK에서는 팀장으로 n8n 자동화와 AI 판정 노드를 맡았습니다.</p>
+          <p>풀스택 과정에서 Spring Boot·MyBatis API와 React 화면을 만들었고, 개인 프로젝트 streaming-platform은 Claude Code와 함께 개발해 배포·운영했습니다. 이어서 SKT ALEPH 보안 과정에서 인증(Supabase Auth·RLS)과 패스키(WebAuthn)를 만들고, 막혀야 할 요청을 직접 보내 거절을 확인했습니다. 패스키 백업 상태를 측정한 논문(과제 10)도 썼습니다. 국비 팀 프로젝트 Florography(5인)에서는 속마음 편지 기능의 API와 화면을 맡아 PR로 병합했고, 4인 팀 프로젝트 NEXUS WORK에서는 팀장으로 n8n 자동화와 AI 판정 노드를 맡았습니다.</p>
         </div>
         <dl class="traits">
           <div><dt>먼저 측정</dt><dd>고치기 전에 재현하고 재서 원인을 좁힙니다. 영상 지연은 설정을 바꾸기 전에 조각 길이와 재생 위치부터 쟀습니다.</dd></div>
@@ -358,7 +368,8 @@ Authorization: Bearer &lt;로그아웃 전에 받은 토큰&gt;</code></pre>
       <ul class="clinks">
         <li><a href="https://github.com/ginye28" target="_blank" rel="noopener"><span>GitHub ginye28</span><b aria-hidden="true">↗</b></a></li>
         <li><a href="https://github.com/ginye28/ALEPH" target="_blank" rel="noopener"><span>과제 코드 ALEPH</span><b aria-hidden="true">↗</b></a></li>
-        <li><a href="https://github.com/ginye28/streaming-platform" target="_blank" rel="noopener"><span>스트리밍 플랫폼</span><b aria-hidden="true">↗</b></a></li>
+        <li><a href="https://github.com/ginye28/streaming-platform" target="_blank" rel="noopener"><span>스트리밍 플랫폼 저장소</span><b aria-hidden="true">↗</b></a></li>
+        <li><a href="https://sp-web.vercel.app" target="_blank" rel="noopener"><span>스트리밍 플랫폼 배포 화면</span><b aria-hidden="true">↗</b></a></li>
       </ul>
       <p class="end">읽어 주셔서 감사합니다. 진혜정.</p>
     </section>
