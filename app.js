@@ -163,7 +163,7 @@
       dots.append(b);
       return b;
     });
-    foot.append(dots, mk('span', '', '← → 키, 가로 스와이프, 버튼으로 넘길 수 있습니다'));
+    foot.append(dots);
     track.after(foot);
 
     const paint = () => {

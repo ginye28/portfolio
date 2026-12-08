@@ -105,11 +105,11 @@ h3 { font-size: var(--step-lead); line-height: 1.35; }
 .summary .btn { margin-top: 32px; }
 .btn-lg { padding: 16px 30px; font-size: var(--step-body); }
 .lede { margin-top: 28px; max-width: 34em; font-size: var(--step-lead); line-height: 1.6; font-weight: 500; }
-.digest { margin-top: clamp(64px, 6vw, 88px); display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.digest { margin-top: clamp(64px, 6vw, 88px); display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
 .digest div { background: var(--surface); padding: 22px 24px 20px; display: flex; flex-direction: column-reverse; justify-content: space-between; gap: 18px; }
 .digest dt { font-size: var(--step-small); font-weight: 700; color: var(--muted); }
 .digest dd { font-family: var(--serif); font-weight: 900; font-size: clamp(3.25rem, 2rem + 4vw, 5.5rem); line-height: 1; letter-spacing: -0.05em; font-variant-numeric: tabular-nums; }
-.docinfo { margin-top: 8px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.docinfo { margin-top: 8px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
 .docinfo div { padding: 16px 24px; background: var(--surface-2); }
 .docinfo dt { font-size: var(--step-small); color: var(--muted); font-weight: 500; }
 .docinfo dd { font-weight: 700; }
@@ -238,7 +238,7 @@ html.paged .summary h1 { font-size: clamp(2rem, min(1rem + 4.2vw, 9svh), 4.75rem
 html.paged .lede { margin-top: clamp(12px, 2.6svh, 28px); font-size: clamp(1rem, 0.6rem + 1.5svh, 1.5rem); line-height: 1.55; }
 html.paged .summary .btn { margin-top: clamp(12px, 3svh, 32px); align-self: flex-start; }
 html.paged .btn-lg { padding: clamp(11px, 1.8svh, 16px) 30px; }
-html.paged .digest { margin-top: clamp(16px, 4.4svh, 64px); grid-template-columns: repeat(4, 1fr); }
+html.paged .digest { margin-top: clamp(16px, 4.4svh, 64px); }
 html.paged .digest div { padding: clamp(10px, 2.2svh, 22px) 22px clamp(8px, 1.8svh, 20px); gap: clamp(6px, 1.6svh, 18px); }
 html.paged .digest dd { font-size: clamp(2.25rem, 8svh, 5rem); }
 html.paged .docinfo div { padding: clamp(8px, 1.6svh, 16px) 22px; }
@@ -310,8 +310,6 @@ html.paged .deck.no-anim, html.paged .doc.no-anim { scroll-behavior: auto; }
 }
 
 @media (max-width: 1100px) {
-  .digest, .docinfo { grid-template-columns: repeat(2, 1fr); }
-  html.paged .docinfo { grid-template-columns: repeat(2, 1fr); }
   html.paged .docinfo div { padding: 6px 18px; }
   html.paged .digest div { padding-top: 8px; padding-bottom: 6px; }
   .f-grid { grid-template-columns: 1fr; }

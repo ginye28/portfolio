@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;700;900&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
 <script>(function(d){d.classList.add('js');if(matchMedia('(min-width:901px) and (min-height:540px)').matches)d.classList.add('paged')})(document.documentElement)</script>
-<link rel="stylesheet" href="styles.css?v=10">
+<link rel="stylesheet" href="styles.css?v=11">
 </head>
 <body id="top">
 
@@ -37,7 +37,7 @@
       <a href="#about">자기소개</a>
       <a href="#contact">링크</a>
     </nav>
-    <p class="keys">스크롤하거나 ↑ ↓ 키로 화면을 넘기고,<br>← → 키나 버튼으로 옆으로 넘깁니다.</p>
+    <p class="keys">↑ ↓ 키·스크롤: 화면 이동<br>← → 키·버튼: 옆으로 넘기기</p>
     <p class="rail-foot"><a href="https://github.com/ginye28" target="_blank" rel="noopener">GitHub ginye28 ↗</a></p>
   </aside>
 
@@ -47,22 +47,19 @@
     <!-- Summary -->
     <section class="summary" id="summary" aria-labelledby="summary-h">
       <h1 id="summary-h">추측하지 않고 측정해서<br>원인을 찾습니다.</h1>
-      <p class="lede">신입 웹 개발자 진혜정의 포트폴리오입니다. Spring Boot·React 서비스를 Claude Code와 함께 만들어 배포·운영하고, 문제가 나오면 측정으로 원인부터 찾아 고친 뒤 같은 방법으로 다시 확인한 기록을 정리했습니다. 보안 과제에서는 막혀야 할 요청을 직접 보내 거절되는지 확인했습니다.</p>
+      <p class="lede">Spring Boot·React 서비스를 Claude Code와 함께 만들어 배포·운영하고, 문제가 나오면 측정으로 원인을 찾아 고친 기록입니다. 보안 과제에서는 막혀야 할 요청을 직접 보내 거절되는지 확인했습니다.</p>
 
       <a class="btn btn-lg" href="#systems">만든 것 보기 ↓</a>
 
       <dl class="digest">
-        <div><dt>측정한 사례</dt><dd>6</dd></div>
-        <div><dt>해결한 문제</dt><dd>13</dd></div>
         <div><dt>배포한 프로젝트</dt><dd>7</dd></div>
-        <div><dt>제출한 ALEPH 과제</dt><dd>13</dd></div>
+        <div><dt>측정한 사례</dt><dd>6</dd></div>
+        <div><dt>해결한 문제</dt><dd>14</dd></div>
       </dl>
 
       <dl class="docinfo">
-        <div><dt>작성자</dt><dd>진혜정</dd></div>
         <div><dt>지원 분야</dt><dd>웹 개발 (풀스택·보안)</dd></div>
         <div><dt>교육</dt><dd>풀스택 과정, SKT ALEPH 보안 과정(출석우수상)</dd></div>
-        <div><dt>갱신</dt><dd>2026년 12월 8일</dd></div>
       </dl>
     </section>
 
@@ -79,7 +76,7 @@
         <div class="sys-text">
           <h3>streaming-platform</h3>
           <p class="metric">수업 약 13명 사용</p>
-          <p>방송·채팅·구독·후원·다시보기를 갖춘 라이브 스트리밍 웹 서비스입니다. Java 21, Spring Boot, React 19, MySQL로 만들었고 Claude Code와 함께 개발했습니다. 커밋 공동 저자 표기와 CLAUDE.md 규칙으로 AI 사용 범위를 기록했고, PR마다 테스트·스키마 검증·CodeQL·Docker 빌드가 도는 CI를 두었습니다. 저는 기능 방향 결정, 제보 수집, 측정 지시와 결과 확인, 운영 사이트 점검을 맡았습니다.</p>
+          <p>방송·채팅·구독·후원·다시보기를 갖춘 라이브 스트리밍 웹 서비스입니다. Claude Code와 함께 개발하고, 커밋 공동 저자 표기와 CLAUDE.md 규칙으로 AI 사용 범위를 기록했습니다. 저는 기능 방향 결정, 제보 수집, 측정 지시와 결과 확인, 운영 사이트 점검을 맡았습니다.</p>
           <a class="btn" href="https://sp-web.vercel.app" target="_blank" rel="noopener">배포 화면 열기 ↗</a>
           <p class="note">무료 호스팅이라 첫 접속은 서버가 깨어나는 데 30초 넘게 걸릴 수 있습니다.</p>
           <a class="btn" href="https://github.com/ginye28/streaming-platform" target="_blank" rel="noopener">GitHub 저장소 ↗</a>
@@ -170,7 +167,7 @@
     <section class="findings" id="findings" aria-labelledby="findings-h">
       <div class="page-head"><div class="ph-text">
         <h2 id="findings-h">측정한 사례</h2>
-        <p class="sec-sub">앞의 두 사례는 운영 중인 서비스에서, 뒤의 네 사례는 보안 과제에서 나왔습니다. 보안 사례는 자동 검사가 남긴 결과를 다시 보여 주니, 방어를 끄고 켜면서 같은 요청을 보내 보세요.</p>
+        <p class="sec-sub">1~2번은 운영 중인 서비스에서, 3~6번은 보안 과제에서 나왔습니다. 보안 사례는 방어를 끄고 켜며 같은 요청을 보내 볼 수 있습니다.</p>
       </div></div>
       <div class="slides" data-label="측정한 사례">
 
@@ -352,29 +349,17 @@ Authorization: Bearer &lt;로그아웃 전에 받은 토큰&gt;</code></pre>
     <section class="ledger" id="log" aria-labelledby="log-h">
       <div class="page-head"><div class="ph-text">
         <h2 id="log-h">트러블슈팅 기록</h2>
-        <p class="sec-sub">문제, 조치, 결과를 한 줄씩 남겼습니다.</p>
+        <p class="sec-sub">측정한 사례에 넣지 않은 문제를 한 줄씩 정리했습니다.</p>
       </div></div>
       <div class="slides" data-label="트러블슈팅 기록">
         <div class="slide"><table class="logtab">
           <colgroup><col style="width:30%"><col style="width:28%"><col style="width:28%"><col style="width:14%"></colgroup>
           <thead><tr><th>문제</th><th>조치</th><th>결과</th><th>상태</th></tr></thead>
           <tbody>
-          <tr class="grp"><th colspan="4" scope="colgroup">streaming-platform · 개인 프로젝트</th></tr>
-          <tr data-s="ok"><td>수업 13명 중 영상이 7초 안팎 지연</td><td>키프레임 간격을 측정한 뒤 저지연 경로 추가</td><td>로컬 종단 1.6~1.7초</td><td><span class="chip ok">해결</span></td></tr>
-          <tr data-s="ok"><td>CI는 통과, 운영 DB는 마이그레이션 거절</td><td>COLLATE 명시, 자동 재적용 장치와 테스트</td><td>운영 DB를 손으로 고치지 않게 함</td><td><span class="chip ok">해결</span></td></tr>
           <tr class="grp"><th colspan="4" scope="colgroup">플랜두씨 다이어리 2 · 인증과 격리</th></tr>
-          <tr data-s="ok"><td>로그아웃 후에도 같은 토큰으로 조회</td><td>모든 RLS에 session_is_active() 추가</td><td>200+내 자료 → 200+0건</td><td><span class="chip ok">해결</span></td></tr>
           <tr data-s="ok"><td>격리 검사가 400을 거절로 오인</td><td>실제 칼럼과 반영 행 수로 판정</td><td>양방향 0행 입증</td><td><span class="chip ok">해결</span></td></tr>
           <tr data-s="ok"><td>비밀값 탐지 룰 오탐</td><td>실제 키 형태 정규식으로 정밀화</td><td>오탐 0건</td><td><span class="chip ok">해결</span></td></tr>
-          </tbody>
-        </table></div>
-        <div class="slide"><table class="logtab">
-          <colgroup><col style="width:30%"><col style="width:28%"><col style="width:28%"><col style="width:14%"></colgroup>
-          <thead><tr><th>문제</th><th>조치</th><th>결과</th><th>상태</th></tr></thead>
-          <tbody>
           <tr class="grp"><th colspan="4" scope="colgroup">패스키 소개 페이지</th></tr>
-          <tr data-s="ok"><td>패스키 하나 삭제 중 계정 소멸</td><td>삭제 중 목록 잠금, 연타 재현 검사</td><td>401·0개 → 200·1개</td><td><span class="chip ok">해결</span></td></tr>
-          <tr data-s="ok"><td>로그아웃 상태에서 계정 무한 생성</td><td>속도 제한, 발급 전에 429</td><td>11번째부터 429</td><td><span class="chip ok">해결</span></td></tr>
           <tr data-s="ok"><td>배포 후 공개 주소에서만 검사 실패</td><td>운영 DB에 스키마 적용</td><td>41/42 → 42/42</td><td><span class="chip ok">해결</span></td></tr>
           <tr class="grp"><th colspan="4" scope="colgroup">패스키 백업 상태 논문</th></tr>
           <tr data-s="ok"><td>백업 상태 변화를 서버가 모름</td><td>칼럼 3개와 적응형 인증 제안</td><td>40회 측정 전부 무반응</td><td><span class="chip ok">해결</span></td></tr>
@@ -405,12 +390,12 @@ Authorization: Bearer &lt;로그아웃 전에 받은 토큰&gt;</code></pre>
       <div class="about-grid">
         <div class="about-text">
           <p class="statement">추측하지 않고 측정해서 원인을 찾고, 고친 뒤 같은 방법으로 다시 확인합니다.</p>
-          <p>풀스택 과정에서 Spring Boot·MyBatis API와 React 화면을 만들었고, 개인 프로젝트 streaming-platform은 Claude Code와 함께 개발해 배포·운영했습니다. 이어서 SKT ALEPH 보안 과정에서 인증(Supabase Auth·RLS)과 패스키(WebAuthn)를 만들고, 막혀야 할 요청을 직접 보내 거절을 확인했습니다. 패스키 백업 상태를 측정한 논문(과제 10)도 썼습니다. 국비 팀 프로젝트 Florography(5인)에서는 속마음 편지 기능의 API와 화면을 맡아 PR로 병합했고, 4인 팀 프로젝트 NEXUS WORK에서는 팀장으로 n8n 자동화와 AI 판정 노드를 맡았습니다.</p>
+          <p>풀스택 과정에서 Spring Boot·MyBatis API와 React 화면을 만들었고, SKT ALEPH 보안 과정에서는 인증과 패스키(WebAuthn)를 만들어 막혀야 할 요청이 거절되는지 직접 확인했습니다(과제 1~13 모두 제출, 출석우수상). 국비 팀 프로젝트 Florography(5인)에서는 속마음 편지 기능의 API와 화면을, 4인 팀 프로젝트 NEXUS WORK에서는 팀장으로 n8n 자동화와 AI 판정 노드를 맡았습니다.</p>
         </div>
         <dl class="traits">
-          <div><dt>먼저 측정</dt><dd>고치기 전에 재현하고 재서 원인을 좁힙니다. 영상 지연은 설정을 바꾸기 전에 조각 길이와 재생 위치부터 쟀습니다.</dd></div>
-          <div><dt>같은 방법으로 재확인</dt><dd>고친 뒤 같은 조건으로 다시 확인합니다. 운영 한도를 흉내 낸 부하 시험으로 결함을 더 찾아 고치고 다시 쟀습니다.</dd></div>
-          <div><dt>기록으로 남김</dt><dd>CLAUDE.md, 커밋 공동 저자 표기, 문제 해결 문서로 AI 사용 범위와 확인한 기준을 남깁니다. ALEPH 과제는 1~13을 모두 제출해 출석우수상을 받았습니다.</dd></div>
+          <div><dt>먼저 측정</dt><dd>고치기 전에 재현하고 재서 원인을 좁힙니다.</dd></div>
+          <div><dt>같은 방법으로 재확인</dt><dd>고친 뒤 같은 조건으로 다시 확인합니다.</dd></div>
+          <div><dt>기록으로 남김</dt><dd>CLAUDE.md, 커밋 공동 저자 표기, 문제 해결 문서로 AI 사용 범위와 확인 기준을 남깁니다.</dd></div>
         </dl>
       </div>
       </div>
@@ -444,6 +429,6 @@ Authorization: Bearer &lt;로그아웃 전에 받은 토큰&gt;</code></pre>
   </main>
 </div>
 
-<script src="app.js?v=8" defer></script>
+<script src="app.js?v=9" defer></script>
 </body>
 </html>
