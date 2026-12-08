@@ -19,8 +19,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;700;900&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
-<script>document.documentElement.classList.add('js')</script>
-<link rel="stylesheet" href="styles.css?v=7">
+<script>(function(d){d.classList.add('js');if(matchMedia('(min-width:901px) and (min-height:540px)').matches)d.classList.add('paged')})(document.documentElement)</script>
+<link rel="stylesheet" href="styles.css?v=8">
 </head>
 <body id="top">
 
@@ -37,10 +37,12 @@
       <a href="#about">소개</a>
       <a href="#contact">연락</a>
     </nav>
+    <p class="keys">스크롤하거나 ↑ ↓ 키로 화면을 넘기고,<br>← → 키나 버튼으로 옆으로 넘깁니다.</p>
     <p class="rail-foot"><a href="https://github.com/ginye28" target="_blank" rel="noopener">GitHub ginye28 ↗</a></p>
   </aside>
 
   <main class="doc">
+  <div class="deck">
 
     <!-- Summary -->
     <section class="summary" id="summary" aria-labelledby="summary-h">
@@ -66,9 +68,13 @@
 
     <!-- Findings -->
     <section class="findings" id="findings" aria-labelledby="findings-h">
-      <h2 id="findings-h">측정한 사례</h2>
-      <p class="sec-sub">앞의 두 사례는 운영 중인 서비스에서, 뒤의 네 사례는 보안 과제에서 나왔습니다. 보안 사례는 자동 검사가 남긴 결과를 다시 보여 주니, 방어를 끄고 켜면서 같은 요청을 보내 보세요.</p>
+      <div class="page-head"><div class="ph-text">
+        <h2 id="findings-h">측정한 사례</h2>
+        <p class="sec-sub">앞의 두 사례는 운영 중인 서비스에서, 뒤의 네 사례는 보안 과제에서 나왔습니다. 보안 사례는 자동 검사가 남긴 결과를 다시 보여 주니, 방어를 끄고 켜면서 같은 요청을 보내 보세요.</p>
+      </div></div>
+      <div class="slides" data-label="측정한 사례">
 
+      <div class="slide">
       <article class="finding">
         <header>
           <h3>수업 약 13명이 쓰던 중 나온 영상 지연을 측정으로 좁혀 고침</h3>
@@ -83,7 +89,9 @@
           </dl>
         </div>
       </article>
+      </div>
 
+      <div class="slide">
       <article class="finding">
         <header>
           <h3>CI는 통과했지만 운영 DB가 거절한 마이그레이션</h3>
@@ -98,7 +106,9 @@
           </dl>
         </div>
       </article>
+      </div>
 
+      <div class="slide">
       <article class="finding">
         <header>
           <h3>로그아웃한 뒤에도 같은 토큰으로 자료가 조회됨</h3>
@@ -131,7 +141,9 @@ Authorization: Bearer &lt;로그아웃 전에 받은 토큰&gt;</code></pre>
           </div>
         </div>
       </article>
+      </div>
 
+      <div class="slide">
       <article class="finding">
         <header>
           <h3>패스키를 지우는 중 연타하면 계정이 사라짐</h3>
@@ -163,7 +175,9 @@ Authorization: Bearer &lt;로그아웃 전에 받은 토큰&gt;</code></pre>
           </div>
         </div>
       </article>
+      </div>
 
+      <div class="slide">
       <article class="finding">
         <header>
           <h3>로그아웃 상태에서 계정을 무한히 만들 수 있음</h3>
@@ -195,7 +209,9 @@ Authorization: Bearer &lt;로그아웃 전에 받은 토큰&gt;</code></pre>
           </div>
         </div>
       </article>
+      </div>
 
+      <div class="slide">
       <article class="finding">
         <header>
           <h3>로그인 없이도 자료 목록이 전부 보임</h3>
@@ -228,13 +244,19 @@ Authorization: Bearer &lt;로그아웃 전에 받은 토큰&gt;</code></pre>
           </div>
         </div>
       </article>
+      </div>
+      </div>
     </section>
 
     <!-- Systems under test -->
     <section class="systems" id="systems" aria-labelledby="systems-h">
-      <h2 id="systems-h">만든 것</h2>
-      <p class="sec-sub">직접 만들어 배포한 프로젝트입니다. 화면은 실제 배포 주소에서 캡처했습니다.</p>
+      <div class="page-head"><div class="ph-text">
+        <h2 id="systems-h">만든 것</h2>
+        <p class="sec-sub">직접 만들어 배포한 프로젝트입니다. 화면은 실제 배포 주소에서 캡처했습니다.</p>
+      </div></div>
+      <div class="slides center" data-label="만든 것">
 
+      <div class="slide">
       <article class="sys nofig">
         <div class="sys-text">
           <h3>streaming-platform</h3>
@@ -244,8 +266,15 @@ Authorization: Bearer &lt;로그아웃 전에 받은 토큰&gt;</code></pre>
           <p class="note">무료 호스팅이라 첫 접속은 서버가 깨어나는 데 30초 넘게 걸릴 수 있습니다.</p>
           <a class="btn" href="https://github.com/ginye28/streaming-platform" target="_blank" rel="noopener">GitHub 저장소 ↗</a>
         </div>
+        <dl class="traits">
+          <div><dt>기술</dt><dd>Java 21, Spring Boot, React 19, MySQL</dd></div>
+          <div><dt>검증</dt><dd>PR마다 테스트·스키마 검증·CodeQL·Docker 빌드가 도는 CI</dd></div>
+          <div><dt>측정</dt><dd>영상 지연 7초 안팎 → 종단 1.6~1.7초(로컬 측정)</dd></div>
+        </dl>
       </article>
+      </div>
 
+      <div class="slide">
       <article class="sys">
         <figure class="win"><figcaption>choi-bujang-secret-vault-nine-chi.vercel.app</figcaption><img src="images/vault.jpg" width="1280" height="800" alt="방어전 자료실의 로그인 화면과 점검 기록" loading="lazy"></figure>
         <div class="sys-text">
@@ -255,7 +284,9 @@ Authorization: Bearer &lt;로그아웃 전에 받은 토큰&gt;</code></pre>
           <a class="btn" href="https://choi-bujang-secret-vault-nine-chi.vercel.app" target="_blank" rel="noopener">배포 화면 열기 ↗</a>
         </div>
       </article>
+      </div>
 
+      <div class="slide">
       <article class="sys">
         <figure class="win"><figcaption>aleph-pds-auth.vercel.app</figcaption><img src="images/diary.jpg" width="1280" height="800" alt="플랜두씨 다이어리 2의 로그인 화면" loading="lazy"></figure>
         <div class="sys-text">
@@ -265,7 +296,9 @@ Authorization: Bearer &lt;로그아웃 전에 받은 토큰&gt;</code></pre>
           <a class="btn" href="https://aleph-pds-auth.vercel.app" target="_blank" rel="noopener">배포 화면 열기 ↗</a>
         </div>
       </article>
+      </div>
 
+      <div class="slide">
       <article class="sys">
         <figure class="win"><figcaption>aleph-passkey.vercel.app</figcaption><img src="images/passkey.jpg" width="1280" height="800" alt="패스키 로그인을 단 소개 페이지의 첫 화면" loading="lazy"></figure>
         <div class="sys-text">
@@ -275,7 +308,9 @@ Authorization: Bearer &lt;로그아웃 전에 받은 토큰&gt;</code></pre>
           <a class="btn" href="https://aleph-passkey.vercel.app" target="_blank" rel="noopener">배포 화면 열기 ↗</a>
         </div>
       </article>
+      </div>
 
+      <div class="slide">
       <article class="sys">
         <figure class="win"><figcaption>aleph-intro.vercel.app</figcaption><img src="images/intro.jpg" width="1280" height="800" alt="3분 안에 읽히는 자기소개 사이트의 첫 화면" loading="lazy"></figure>
         <div class="sys-text">
@@ -285,7 +320,9 @@ Authorization: Bearer &lt;로그아웃 전에 받은 토큰&gt;</code></pre>
           <a class="btn" href="https://aleph-intro.vercel.app" target="_blank" rel="noopener">배포 화면 열기 ↗</a>
         </div>
       </article>
+      </div>
 
+      <div class="slide">
       <article class="sys">
         <figure class="win"><figcaption>aleph-dash.vercel.app</figcaption><img src="images/dash.jpg" width="1280" height="800" alt="실시간 기온과 이전 기록의 차이를 보여 주는 정보판" loading="lazy"></figure>
         <div class="sys-text">
@@ -295,7 +332,9 @@ Authorization: Bearer &lt;로그아웃 전에 받은 토큰&gt;</code></pre>
           <a class="btn" href="https://aleph-dash.vercel.app" target="_blank" rel="noopener">배포 화면 열기 ↗</a>
         </div>
       </article>
+      </div>
 
+      <div class="slide">
       <article class="sys">
         <figure class="win"><figcaption>aleph-climb.vercel.app</figcaption><img src="images/climb.jpg" width="1280" height="800" alt="클라이밍 완등 기록 웹앱의 기록 추가 화면" loading="lazy"></figure>
         <div class="sys-text">
@@ -305,17 +344,21 @@ Authorization: Bearer &lt;로그아웃 전에 받은 토큰&gt;</code></pre>
           <a class="btn" href="https://aleph-climb.vercel.app" target="_blank" rel="noopener">배포 화면 열기 ↗</a>
         </div>
       </article>
+      </div>
+      </div>
     </section>
 
     <!-- Log -->
     <section class="ledger" id="log" aria-labelledby="log-h">
-      <h2 id="log-h">트러블슈팅 기록</h2>
-      <p class="sec-sub">문제, 조치, 결과를 한 줄씩 남겼습니다.</p>
-
-
-      <table class="logtab">
-        <thead><tr><th>문제</th><th>조치</th><th>결과</th><th>상태</th></tr></thead>
-        <tbody>
+      <div class="page-head"><div class="ph-text">
+        <h2 id="log-h">트러블슈팅 기록</h2>
+        <p class="sec-sub">문제, 조치, 결과를 한 줄씩 남겼습니다.</p>
+      </div></div>
+      <div class="slides" data-label="트러블슈팅 기록">
+        <div class="slide"><table class="logtab">
+          <colgroup><col style="width:30%"><col style="width:28%"><col style="width:28%"><col style="width:14%"></colgroup>
+          <thead><tr><th>문제</th><th>조치</th><th>결과</th><th>상태</th></tr></thead>
+          <tbody>
           <tr class="grp"><th colspan="4" scope="colgroup">streaming-platform · 개인 프로젝트</th></tr>
           <tr data-s="ok"><td>수업 13명 중 영상이 7초 안팎 지연</td><td>키프레임 간격을 측정한 뒤 저지연 경로 추가</td><td>로컬 종단 1.6~1.7초</td><td><span class="chip ok">해결</span></td></tr>
           <tr data-s="ok"><td>CI는 통과, 운영 DB는 마이그레이션 거절</td><td>COLLATE 명시, 자동 재적용 장치와 테스트</td><td>운영 DB를 손으로 고치지 않게 함</td><td><span class="chip ok">해결</span></td></tr>
@@ -323,25 +366,42 @@ Authorization: Bearer &lt;로그아웃 전에 받은 토큰&gt;</code></pre>
           <tr data-s="ok"><td>로그아웃 후에도 같은 토큰으로 조회</td><td>모든 RLS에 session_is_active() 추가</td><td>200+내 자료 → 200+0건</td><td><span class="chip ok">해결</span></td></tr>
           <tr data-s="ok"><td>격리 검사가 400을 거절로 오인</td><td>실제 칼럼과 반영 행 수로 판정</td><td>양방향 0행 입증</td><td><span class="chip ok">해결</span></td></tr>
           <tr data-s="ok"><td>비밀값 탐지 룰 오탐</td><td>실제 키 형태 정규식으로 정밀화</td><td>오탐 0건</td><td><span class="chip ok">해결</span></td></tr>
+          </tbody>
+        </table></div>
+        <div class="slide"><table class="logtab">
+          <colgroup><col style="width:30%"><col style="width:28%"><col style="width:28%"><col style="width:14%"></colgroup>
+          <thead><tr><th>문제</th><th>조치</th><th>결과</th><th>상태</th></tr></thead>
+          <tbody>
           <tr class="grp"><th colspan="4" scope="colgroup">패스키 소개 페이지</th></tr>
           <tr data-s="ok"><td>패스키 하나 삭제 중 계정 소멸</td><td>삭제 중 목록 잠금, 연타 재현 검사</td><td>401·0개 → 200·1개</td><td><span class="chip ok">해결</span></td></tr>
           <tr data-s="ok"><td>로그아웃 상태에서 계정 무한 생성</td><td>속도 제한, 발급 전에 429</td><td>11번째부터 429</td><td><span class="chip ok">해결</span></td></tr>
           <tr data-s="ok"><td>배포 후 공개 주소에서만 검사 실패</td><td>운영 DB에 스키마 적용</td><td>41/42 → 42/42</td><td><span class="chip ok">해결</span></td></tr>
           <tr class="grp"><th colspan="4" scope="colgroup">패스키 백업 상태 논문</th></tr>
           <tr data-s="ok"><td>백업 상태 변화를 서버가 모름</td><td>칼럼 3개와 적응형 인증 제안</td><td>40회 측정 전부 무반응</td><td><span class="chip ok">해결</span></td></tr>
+          </tbody>
+        </table></div>
+        <div class="slide"><table class="logtab">
+          <colgroup><col style="width:30%"><col style="width:28%"><col style="width:28%"><col style="width:14%"></colgroup>
+          <thead><tr><th>문제</th><th>조치</th><th>결과</th><th>상태</th></tr></thead>
+          <tbody>
           <tr class="grp"><th colspan="4" scope="colgroup">방어전 · 자료실 5단계</th></tr>
           <tr data-s="ok"><td>첫 판정 50점</td><td>originalApiUrl을 기록하도록 수정</td><td>50점 → 100점</td><td><span class="chip ok">해결</span></td></tr>
           <tr data-s="ok"><td>서버 전용 키에 테이블 권한 없음</td><td>service_role에만 권한 부여</td><td>100/100</td><td><span class="chip ok">해결</span></td></tr>
           <tr class="grp"><th colspan="4" scope="colgroup">NEXUS WORK · 팀 프로젝트</th></tr>
           <tr data-s="ok"><td>AI 판정 모델이 내려감</td><td>판정 모델을 교체</td><td>목업 6건으로 다시 확인</td><td><span class="chip ok">해결</span></td></tr>
           <tr data-s="ok"><td>탐지 규칙 R10이 목록 페이지 요청을 놓침</td><td>직접 재현해 팀에 보고, 쿼리를 넓힘</td><td>IDOR 거부 기록까지 탐지</td><td><span class="chip ok">해결</span></td></tr>
-        </tbody>
-      </table>
+          </tbody>
+        </table></div>
+      </div>
     </section>
 
     <!-- About -->
     <section class="about" id="about" aria-labelledby="about-h">
-      <h2 id="about-h">소개</h2>
+      <div class="page-head"><div class="ph-text">
+        <h2 id="about-h">소개</h2>
+      </div></div>
+      <div class="slides center" data-label="소개">
+      <div class="slide">
       <div class="about-grid">
         <div class="about-text">
           <p class="statement">추측하지 않고 측정해서 원인을 찾고, 고친 뒤 같은 방법으로 다시 확인합니다.</p>
@@ -353,18 +413,24 @@ Authorization: Bearer &lt;로그아웃 전에 받은 토큰&gt;</code></pre>
           <div><dt>기록으로 남김</dt><dd>CLAUDE.md, 커밋 공동 저자 표기, 문제 해결 문서로 AI 사용 범위와 확인한 기준을 남깁니다. ALEPH 과제는 1~13을 모두 제출해 출석우수상을 받았습니다.</dd></div>
         </dl>
       </div>
+      </div>
 
+      <div class="slide">
       <h3 class="sub-h">써 본 도구</h3>
       <dl class="tools">
         <div><dt>AI 개발·검증</dt><dd>Claude Code, Claude, Gemini, Groq API, CodeQL</dd></div>
         <div><dt>웹 개발·인증</dt><dd>Java, Spring Boot, MyBatis, React, MySQL, Spring Security, Supabase Auth·RLS, WebAuthn</dd></div>
         <div><dt>배포·점검·자동화</dt><dd>GitHub Actions, Docker, Vercel, Render, n8n, nmap, Kali Linux</dd></div>
       </dl>
+      </div>
+      </div>
     </section>
 
     <!-- Contact -->
     <section class="contact" id="contact" aria-labelledby="contact-h">
-      <h2 id="contact-h">연락</h2>
+      <div class="page-head"><div class="ph-text">
+        <h2 id="contact-h">연락</h2>
+      </div></div>
       <ul class="clinks">
         <li><a href="https://github.com/ginye28" target="_blank" rel="noopener"><span>GitHub ginye28</span><b aria-hidden="true">↗</b></a></li>
         <li><a href="https://github.com/ginye28/ALEPH" target="_blank" rel="noopener"><span>과제 코드 ALEPH</span><b aria-hidden="true">↗</b></a></li>
@@ -374,9 +440,10 @@ Authorization: Bearer &lt;로그아웃 전에 받은 토큰&gt;</code></pre>
       <p class="end">읽어 주셔서 감사합니다. 진혜정.</p>
     </section>
 
+  </div>
   </main>
 </div>
 
-<script src="app.js?v=5" defer></script>
+<script src="app.js?v=6" defer></script>
 </body>
 </html>
