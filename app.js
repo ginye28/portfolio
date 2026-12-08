@@ -36,7 +36,7 @@
     ...$$('.finding'),
     ...$$('.sys'),
     ...$$('.logtab'),
-    ...$$('.about-text, .traits > div, .tools > div'),
+    ...$$('.traits > div'),
     ...$$('.clinks li'),
   ];
   targets.forEach((el) => el.classList.add('rise'));

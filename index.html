@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;700;900&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
 <script>(function(d){d.classList.add('js');if(matchMedia('(min-width:901px) and (min-height:540px)').matches)d.classList.add('paged')})(document.documentElement)</script>
-<link rel="stylesheet" href="styles.css?v=13">
+<link rel="stylesheet" href="styles.css?v=14">
 </head>
 <body id="top">
 
@@ -49,28 +49,38 @@
         <h2 id="about-h">자기소개</h2>
       </div></div>
       <div class="slides center" data-label="자기소개">
-      <div class="slide">
-      <div class="about-grid">
-        <div class="about-text">
-          <p class="statement">추측하지 않고 측정해서 원인을 찾고, 고친 뒤 같은 방법으로 다시 확인합니다.</p>
-          <p>풀스택 과정에서 Spring Boot·MyBatis API와 React 화면을 만들었고, 개인 프로젝트 streaming-platform은 Claude Code와 함께 개발해 배포·운영했습니다. SKT ALEPH 보안 과정에서는 인증과 패스키(WebAuthn)를 만들어 막혀야 할 요청이 거절되는지 직접 확인했습니다(과제 1~13 모두 제출, 출석우수상). 국비 팀 프로젝트 Florography(5인)에서는 속마음 편지 기능의 API와 화면을, 4인 팀 프로젝트 NEXUS WORK에서는 팀장으로 n8n 자동화와 AI 판정 노드를 맡았습니다.</p>
+        <div class="slide">
+          <div class="intro">
+            <p class="statement">추측하지 않고 측정해서<br>원인을 찾고, 고친 뒤<br>같은 방법으로 다시 확인합니다.</p>
+            <ol class="method">
+              <li><b>먼저 측정</b><span>고치기 전에 재현하고 재서 원인을 좁힙니다.</span></li>
+              <li><b>같은 방법으로 재확인</b><span>고친 뒤 같은 조건으로 다시 확인합니다.</span></li>
+              <li><b>기록으로 남김</b><span>CLAUDE.md, 커밋 공동 저자 표기, 문제 해결 문서로 AI 사용 범위와 확인 기준을 남깁니다.</span></li>
+            </ol>
+          </div>
         </div>
-        <dl class="traits">
-          <div><dt>먼저 측정</dt><dd>고치기 전에 재현하고 재서 원인을 좁힙니다.</dd></div>
-          <div><dt>같은 방법으로 재확인</dt><dd>고친 뒤 같은 조건으로 다시 확인합니다.</dd></div>
-          <div><dt>기록으로 남김</dt><dd>CLAUDE.md, 커밋 공동 저자 표기, 문제 해결 문서로 AI 사용 범위와 확인 기준을 남깁니다.</dd></div>
-        </dl>
-      </div>
-      </div>
 
-      <div class="slide">
-      <h3 class="sub-h">써 본 도구</h3>
-      <dl class="tools">
-        <div><dt>AI 개발·검증</dt><dd>Claude Code, Claude, Gemini, Groq API, CodeQL</dd></div>
-        <div><dt>웹 개발·인증</dt><dd>Java, Spring Boot, MyBatis, React, MySQL, Spring Security, Supabase Auth·RLS, WebAuthn</dd></div>
-        <div><dt>배포·점검·자동화</dt><dd>GitHub Actions, Docker, Vercel, Render, n8n, nmap, Kali Linux</dd></div>
-      </dl>
-      </div>
+        <div class="slide">
+          <div class="resume">
+            <section class="path" aria-labelledby="path-h">
+              <h3 id="path-h">과정과 프로젝트</h3>
+              <dl>
+                <div><dt>풀스택 과정</dt><dd>Spring Boot·MyBatis API와 React 화면을 만들고, 개인 프로젝트 streaming-platform은 Claude Code와 함께 개발해 배포·운영했습니다.</dd></div>
+                <div><dt>SKT ALEPH 보안 과정</dt><dd>인증과 패스키(WebAuthn)를 만들고, 막혀야 할 요청이 거절되는지 직접 확인했습니다. 과제 1~13을 모두 제출해 출석우수상을 받았습니다.</dd></div>
+                <div><dt>Florography · 국비 팀 5인</dt><dd>속마음 편지 기능의 API와 화면을 맡았습니다.</dd></div>
+                <div><dt>NEXUS WORK · 팀 4인</dt><dd>팀장으로 n8n 자동화와 AI 판정 노드를 맡았습니다.</dd></div>
+              </dl>
+            </section>
+            <section class="tools" aria-labelledby="tools-h">
+              <h3 id="tools-h">써 본 도구</h3>
+              <dl>
+                <div><dt>AI 개발·검증</dt><dd>Claude Code, Claude, Gemini, Groq API, CodeQL</dd></div>
+                <div><dt>웹 개발·인증</dt><dd>Java, Spring Boot, MyBatis, React, MySQL, Spring Security, Supabase Auth·RLS, WebAuthn</dd></div>
+                <div><dt>배포·점검·자동화</dt><dd>GitHub Actions, Docker, Vercel, Render, n8n, nmap, Kali Linux</dd></div>
+              </dl>
+            </section>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -409,6 +419,6 @@ Authorization: Bearer &lt;로그아웃 전에 받은 토큰&gt;</code></pre>
   </main>
 </div>
 
-<script src="app.js?v=11" defer></script>
+<script src="app.js?v=12" defer></script>
 </body>
 </html>
