@@ -33,8 +33,6 @@
 
   /* entrances: each block rises once as it arrives */
   const targets = [
-    ...$$('.digest > div'),
-    ...$$('.docinfo > div'),
     ...$$('.finding'),
     ...$$('.sys'),
     ...$$('.logtab'),
