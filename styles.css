@@ -148,6 +148,8 @@ html:not(.js) .res { margin-top: 12px; }
 @keyframes res-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 
 /* ---------- systems under test ---------- */
+.f-grid.solo { grid-template-columns: 1fr; }
+.sys.nofig .sys-text { grid-column: 1 / span 8; }
 .sys { margin-top: clamp(48px, 6vw, 88px); display: grid; grid-template-columns: repeat(12, 1fr); column-gap: var(--gap); align-items: center; }
 .win { grid-column: 1 / span 7; background: var(--console); color: #c9ccd1; }
 .win figcaption { padding: 10px 14px; font-size: var(--step-small); font-weight: 500; }
@@ -223,6 +225,7 @@ html:not(.js) .res { margin-top: 12px; }
   .doc { padding: 12px var(--pad) 0; }
   html { scroll-padding-top: 108px; }
   .sys { grid-template-columns: 1fr; row-gap: 20px; }
+  .sys.nofig .sys-text { grid-column: 1 / -1; }
   .win, .sys:nth-of-type(even) .win, .sys-text, .sys:nth-of-type(even) .sys-text { grid-column: 1 / -1; grid-row: auto; }
   .about-text, .traits { grid-column: 1 / -1; }
   .finding header { flex-direction: column-reverse; gap: 10px; }

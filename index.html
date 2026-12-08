@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>진혜정 — 보안 엔지니어 포트폴리오</title>
-<meta name="description" content="보안 엔지니어를 준비하는 진혜정의 포트폴리오. 인증·접근 제어·패스키를 직접 만들고, 뚫어 보고, 막힌 장면으로 증명한 기록을 보고서 형식으로 정리했습니다.">
-<meta property="og:title" content="진혜정 — 보안 엔지니어 포트폴리오">
-<meta property="og:description" content="막았다는 말 대신, 막힌 장면으로 증명합니다.">
+<title>진혜정 — 신입 웹 개발자 포트폴리오</title>
+<meta name="description" content="측정해서 원인을 찾고, 고친 뒤 같은 방법으로 다시 확인하는 신입 웹 개발자 진혜정의 포트폴리오. Spring Boot·React 서비스 운영 기록과 보안 과제의 재현 가능한 검사를 정리했습니다.">
+<meta property="og:title" content="진혜정 — 신입 웹 개발자 포트폴리오">
+<meta property="og:description" content="추측하지 않고 측정해서 원인을 찾습니다.">
 <meta name="theme-color" content="#f4f2ee">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;700;900&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
 <script>document.documentElement.classList.add('js')</script>
-<link rel="stylesheet" href="styles.css?v=5">
+<link rel="stylesheet" href="styles.css?v=6">
 </head>
 <body id="top">
 
@@ -20,11 +20,11 @@
 
   <aside class="rail">
     <a class="brand" href="#top">진혜정</a>
-    <p class="role">보안 엔지니어 지원</p>
+    <p class="role">신입 웹 개발자 · 풀스택·보안</p>
     <nav class="toc" aria-label="목차">
       <a href="#summary" class="is-on">요약</a>
-      <a href="#findings">재현한 사례</a>
-      <a href="#systems">시험 대상</a>
+      <a href="#findings">측정한 사례</a>
+      <a href="#systems">만든 것</a>
       <a href="#log">기록</a>
       <a href="#about">소개</a>
       <a href="#contact">연락</a>
@@ -36,30 +36,60 @@
 
     <!-- Summary -->
     <section class="summary" id="summary" aria-labelledby="summary-h">
-      <h1 id="summary-h">막았다는 말 대신,<br>막힌 장면으로 증명합니다.</h1>
-      <p class="lede">보안 엔지니어를 준비하는 진혜정의 포트폴리오입니다. 인증·접근 제어·패스키를 직접 만들고, 스스로 뚫어 보고, 막혔다는 증거를 남긴 기록을 보고서 형식으로 정리했습니다.</p>
+      <h1 id="summary-h">추측하지 않고 측정해서<br>원인을 찾습니다.</h1>
+      <p class="lede">신입 웹 개발자 진혜정의 포트폴리오입니다. Spring Boot·React 서비스를 Claude Code와 함께 만들어 배포·운영하고, 문제가 나오면 측정으로 원인부터 찾아 고친 뒤 같은 방법으로 다시 확인한 기록을 정리했습니다. 보안 과제에서는 막혀야 할 요청을 직접 보내 거절되는지 확인했습니다.</p>
 
-      <a class="btn btn-lg" href="#findings">막힌 장면 보기 ↓</a>
+      <a class="btn btn-lg" href="#findings">측정한 사례 보기 ↓</a>
 
       <dl class="digest">
-        <div><dt>재현한 사례</dt><dd>4</dd></div>
-        <div><dt>해결한 문제</dt><dd>9</dd></div>
-        <div><dt>대기 중인 문제</dt><dd>3</dd></div>
-        <div><dt>배포한 프로젝트</dt><dd>6</dd></div>
+        <div><dt>측정한 사례</dt><dd>6</dd></div>
+        <div><dt>해결한 문제</dt><dd>13</dd></div>
+        <div><dt>배포한 프로젝트</dt><dd>7</dd></div>
+        <div><dt>제출한 ALEPH 과제</dt><dd>13</dd></div>
       </dl>
 
       <dl class="docinfo">
         <div><dt>작성자</dt><dd>진혜정</dd></div>
-        <div><dt>지원 분야</dt><dd>보안 솔루션 엔지니어</dd></div>
-        <div><dt>교육</dt><dd>SKT ALEPH 보안 과정</dd></div>
-        <div><dt>갱신</dt><dd>2026년 11월 3일</dd></div>
+        <div><dt>지원 분야</dt><dd>웹 개발 (풀스택·보안)</dd></div>
+        <div><dt>교육</dt><dd>풀스택 과정, SKT ALEPH 보안 과정(출석우수상)</dd></div>
+        <div><dt>갱신</dt><dd>2026년 12월 8일</dd></div>
       </dl>
     </section>
 
     <!-- Findings -->
     <section class="findings" id="findings" aria-labelledby="findings-h">
-      <h2 id="findings-h">재현한 사례</h2>
-      <p class="sec-sub">각 과제의 자동 검사 스크립트가 남긴 결과를 그대로 다시 보여 줍니다. 방어를 끄고 켜면서 같은 요청을 보내 보세요.</p>
+      <h2 id="findings-h">측정한 사례</h2>
+      <p class="sec-sub">앞의 두 사례는 운영 중인 서비스에서, 뒤의 네 사례는 보안 과제에서 나왔습니다. 보안 사례는 자동 검사가 남긴 결과를 다시 보여 주니, 방어를 끄고 켜면서 같은 요청을 보내 보세요.</p>
+
+      <article class="finding">
+        <header>
+          <h3>수업 약 13명이 쓰던 중 나온 영상 지연을 측정으로 좁혀 고침</h3>
+          <p class="chip ok">해결</p>
+        </header>
+        <p class="where">streaming-platform · 개인 프로젝트 · 영상이 7초 안팎 늦다는 제보</p>
+        <div class="f-grid solo">
+          <dl class="f-text">
+            <dt>원인</dt><dd>설정을 바꾸기 전에 로컬에서 같은 상황을 재현해 영상 조각의 길이와 재생기가 따라가는 위치부터 쟀습니다. 조각 길이는 서버 설정이 아니라 Chrome이 보내는 키프레임 간격이 정했고, 재생기는 기본값으로 조각 몇 개 뒤를 따라가고 있었습니다.</dd>
+            <dt>조치</dt><dd>재생기 설정을 줄여도 조각이 닫혀야 받는 방식의 한계가 남아, 조각 없이 바로 흘리는 저지연 경로를 추가했습니다. 운영 서버 한도를 흉내 낸 로컬 Docker에서 부하 시험을 하자 중계 스레드가 죽는 문제 같은 결함이 더 나와 모두 고쳤습니다.</dd>
+            <dt>결과</dt><dd>같은 조건으로 다시 잰 종단 지연은 1.6~1.7초입니다(로컬 측정). 운영에서도 같은 기준으로 볼 수 있게 시청 화면에 지연 계기판을 두었습니다.</dd>
+          </dl>
+        </div>
+      </article>
+
+      <article class="finding">
+        <header>
+          <h3>CI는 통과했지만 운영 DB가 거절한 마이그레이션</h3>
+          <p class="chip ok">해결</p>
+        </header>
+        <p class="where">streaming-platform · 운영 배포</p>
+        <div class="f-grid solo">
+          <dl class="f-text">
+            <dt>원인</dt><dd>CI는 MySQL, 운영은 TiDB로 환경이 달랐고, 운영 로그에는 정렬 규칙 충돌(Illegal mix of collations) 기록이 있었습니다.</dd>
+            <dt>조치</dt><dd>비교하는 쪽에 COLLATE를 명시했고, 실패 기록이 남아 있어도 다음 배포에서 자동으로 정리하고 다시 적용하는 장치와 테스트를 더했습니다.</dd>
+            <dt>결과</dt><dd>같은 일이 생겨도 운영 DB를 손으로 고치지 않게 했고, 증상·원인·해결·앞으로 지킬 규칙을 문제 해결 문서에 남겼습니다.</dd>
+          </dl>
+        </div>
+      </article>
 
       <article class="finding">
         <header>
@@ -194,8 +224,17 @@ Authorization: Bearer &lt;로그아웃 전에 받은 토큰&gt;</code></pre>
 
     <!-- Systems under test -->
     <section class="systems" id="systems" aria-labelledby="systems-h">
-      <h2 id="systems-h">시험 대상</h2>
+      <h2 id="systems-h">만든 것</h2>
       <p class="sec-sub">직접 만들어 배포한 프로젝트입니다. 화면은 실제 배포 주소에서 캡처했습니다.</p>
+
+      <article class="sys nofig">
+        <div class="sys-text">
+          <h3>streaming-platform</h3>
+          <p class="metric">수업 약 13명 사용</p>
+          <p>방송·채팅·구독·후원·다시보기를 갖춘 라이브 스트리밍 웹 서비스입니다. Java 21, Spring Boot, React 19, MySQL로 만들었고 Claude Code와 함께 개발했습니다. 커밋 공동 저자 표기와 CLAUDE.md 규칙으로 AI 사용 범위를 기록했고, PR마다 테스트·스키마 검증·CodeQL·Docker 빌드가 도는 CI를 두었습니다. 저는 기능 방향 결정, 제보 수집, 측정 지시와 결과 확인, 운영 사이트 점검을 맡았습니다.</p>
+          <a class="btn" href="https://github.com/ginye28/streaming-platform" target="_blank" rel="noopener">GitHub 저장소 ↗</a>
+        </div>
+      </article>
 
       <article class="sys">
         <figure class="win"><figcaption>choi-bujang-secret-vault-nine-chi.vercel.app</figcaption><img src="images/vault.jpg" width="1280" height="800" alt="방어전 자료실의 로그인 화면과 점검 기록" loading="lazy"></figure>
@@ -261,17 +300,15 @@ Authorization: Bearer &lt;로그아웃 전에 받은 토큰&gt;</code></pre>
     <!-- Log -->
     <section class="ledger" id="log" aria-labelledby="log-h">
       <h2 id="log-h">트러블슈팅 기록</h2>
-      <p class="sec-sub">문제, 조치, 결과를 한 줄씩 남겼습니다. 아직 끝나지 않은 항목은 대기로 표시했습니다.</p>
+      <p class="sec-sub">문제, 조치, 결과를 한 줄씩 남겼습니다.</p>
 
-      <div class="filter" role="group" aria-label="상태로 거르기">
-        <button class="f-btn is-on" type="button" data-f="all" aria-pressed="true">전체</button>
-        <button class="f-btn" type="button" data-f="ok" aria-pressed="false">해결</button>
-        <button class="f-btn" type="button" data-f="open" aria-pressed="false">대기</button>
-      </div>
 
       <table class="logtab">
         <thead><tr><th>문제</th><th>조치</th><th>결과</th><th>상태</th></tr></thead>
         <tbody>
+          <tr class="grp"><th colspan="4" scope="colgroup">streaming-platform · 개인 프로젝트</th></tr>
+          <tr data-s="ok"><td>수업 13명 중 영상이 7초 안팎 지연</td><td>키프레임 간격을 측정한 뒤 저지연 경로 추가</td><td>로컬 종단 1.6~1.7초</td><td><span class="chip ok">해결</span></td></tr>
+          <tr data-s="ok"><td>CI는 통과, 운영 DB는 마이그레이션 거절</td><td>COLLATE 명시, 자동 재적용 장치와 테스트</td><td>운영 DB를 손으로 고치지 않게 함</td><td><span class="chip ok">해결</span></td></tr>
           <tr class="grp"><th colspan="4" scope="colgroup">플랜두씨 다이어리 2 · 인증과 격리</th></tr>
           <tr data-s="ok"><td>로그아웃 후에도 같은 토큰으로 조회</td><td>모든 RLS에 session_is_active() 추가</td><td>200+내 자료 → 200+0건</td><td><span class="chip ok">해결</span></td></tr>
           <tr data-s="ok"><td>격리 검사가 400을 거절로 오인</td><td>실제 칼럼과 반영 행 수로 판정</td><td>양방향 0행 입증</td><td><span class="chip ok">해결</span></td></tr>
@@ -286,10 +323,8 @@ Authorization: Bearer &lt;로그아웃 전에 받은 토큰&gt;</code></pre>
           <tr data-s="ok"><td>첫 판정 50점</td><td>originalApiUrl을 기록하도록 수정</td><td>50점 → 100점</td><td><span class="chip ok">해결</span></td></tr>
           <tr data-s="ok"><td>서버 전용 키에 테이블 권한 없음</td><td>service_role에만 권한 부여</td><td>100/100</td><td><span class="chip ok">해결</span></td></tr>
           <tr class="grp"><th colspan="4" scope="colgroup">NEXUS WORK · 팀 프로젝트</th></tr>
-          <tr data-s="open"><td>계정 스프레이 탐지 규칙이 작동 안 함</td><td>규칙 12개 감사, 원인 전달</td><td>서버 조치 대기</td><td><span class="chip open">대기</span></td></tr>
-          <tr data-s="open"><td>외부 노출 점검에서 관리 구간 접근 가능</td><td>스캔으로 증명, 규칙 정리 요청</td><td>재검증 예정</td><td><span class="chip open">대기</span></td></tr>
-          <tr class="grp"><th colspan="4" scope="colgroup">StreamingPlatform · 개인 프로젝트</th></tr>
-          <tr data-s="open"><td>재생목록 두 개, 스트림 키 노출</td><td>송출 입구와 재생목록 생성을 분리</td><td>실제 OBS로 재검증</td><td><span class="chip open">대기</span></td></tr>
+          <tr data-s="ok"><td>AI 판정 모델이 내려감</td><td>판정 모델을 교체</td><td>목업 6건으로 다시 확인</td><td><span class="chip ok">해결</span></td></tr>
+          <tr data-s="ok"><td>탐지 규칙 R10이 목록 페이지 요청을 놓침</td><td>직접 재현해 팀에 보고, 쿼리를 넓힘</td><td>IDOR 거부 기록까지 탐지</td><td><span class="chip ok">해결</span></td></tr>
         </tbody>
       </table>
     </section>
@@ -299,21 +334,21 @@ Authorization: Bearer &lt;로그아웃 전에 받은 토큰&gt;</code></pre>
       <h2 id="about-h">소개</h2>
       <div class="about-grid">
         <div class="about-text">
-          <p class="statement">로그인과 권한을 직접 짜 보고, 스스로 뚫어 보고, 막혔다는 증거가 나올 때까지 고칩니다.</p>
-          <p>게임과 제작 도구, 정보판을 만들다 인증(Supabase Auth·RLS)과 패스키(WebAuthn)로 넘어왔고, 패스키 보안을 직접 측정한 논문까지 썼습니다. 이어진 방어전 실습에서는 공개 노출된 자료실을 5단계로 지켜 500/500점을 받았습니다. 4인 팀 프로젝트 NEXUS WORK에서는 조장으로서 자동화와 공격 시험을 맡았습니다.</p>
+          <p class="statement">추측하지 않고 측정해서 원인을 찾고, 고친 뒤 같은 방법으로 다시 확인합니다.</p>
+          <p>풀스택 과정에서 Spring Boot·MyBatis API와 React 화면을 만들었고, 개인 프로젝트 streaming-platform은 Claude Code와 함께 개발해 배포·운영했습니다. 이어서 SKT ALEPH 보안 과정에서 인증(Supabase Auth·RLS)과 패스키(WebAuthn)를 만들고, 막혀야 할 요청을 직접 보내 거절을 확인했습니다. 패스키 백업 상태를 측정한 논문(과제 10)도 썼습니다. 4인 팀 프로젝트 NEXUS WORK에서는 팀장으로 n8n 자동화와 AI 판정 노드를 맡았습니다.</p>
         </div>
         <dl class="traits">
-          <div><dt>침착함</dt><dd>보안 결함을 반복해서 겪어도 감정적으로 반응하지 않고, 원인을 끝까지 추적해 고칩니다.</dd></div>
-          <div><dt>성실함</dt><dd>21일 내내 지각 없이 출석하고, 계획과 실제를 매일 비교하는 다이어리를 직접 만들어 썼습니다.</dd></div>
-          <div><dt>친화력</dt><dd>“대화를 나누면 어느새 여러 사람이 웃고 있다”는 말을 동료들에게 들었습니다.</dd></div>
+          <div><dt>먼저 측정</dt><dd>고치기 전에 재현하고 재서 원인을 좁힙니다. 영상 지연은 설정을 바꾸기 전에 조각 길이와 재생 위치부터 쟀습니다.</dd></div>
+          <div><dt>같은 방법으로 재확인</dt><dd>고친 뒤 같은 조건으로 다시 확인합니다. 운영 한도를 흉내 낸 부하 시험으로 결함을 더 찾아 고치고 다시 쟀습니다.</dd></div>
+          <div><dt>기록으로 남김</dt><dd>CLAUDE.md, 커밋 공동 저자 표기, 문제 해결 문서로 AI 사용 범위와 확인한 기준을 남깁니다. ALEPH 과제는 1~13을 모두 제출해 출석우수상을 받았습니다.</dd></div>
         </dl>
       </div>
 
       <h3 class="sub-h">써 본 도구</h3>
       <dl class="tools">
-        <div><dt>인증·접근 제어</dt><dd>Supabase Auth, PostgreSQL RLS, WebAuthn, Spring Security, OAuth2·JWT</dd></div>
-        <div><dt>탐지·자동화</dt><dd>Wazuh, Graylog, n8n</dd></div>
-        <div><dt>점검·배포</dt><dd>OWASP ZAP, Docker, Vercel</dd></div>
+        <div><dt>AI 개발·검증</dt><dd>Claude Code, Claude, Gemini, Groq API, CodeQL</dd></div>
+        <div><dt>웹 개발·인증</dt><dd>Java, Spring Boot, MyBatis, React, MySQL, Spring Security, Supabase Auth·RLS, WebAuthn</dd></div>
+        <div><dt>배포·점검·자동화</dt><dd>GitHub Actions, Docker, Vercel, Render, n8n, nmap, Kali Linux</dd></div>
       </dl>
     </section>
 
@@ -325,7 +360,7 @@ Authorization: Bearer &lt;로그아웃 전에 받은 토큰&gt;</code></pre>
         <li><a href="https://github.com/ginye28/ALEPH" target="_blank" rel="noopener"><span>과제 코드 ALEPH</span><b aria-hidden="true">↗</b></a></li>
         <li><a href="https://github.com/ginye28/streaming-platform" target="_blank" rel="noopener"><span>스트리밍 플랫폼</span><b aria-hidden="true">↗</b></a></li>
       </ul>
-      <p class="end">보고서 끝. 읽어 주셔서 감사합니다. 부산에서 진혜정.</p>
+      <p class="end">읽어 주셔서 감사합니다. 진혜정.</p>
     </section>
 
   </main>
