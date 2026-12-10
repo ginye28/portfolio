@@ -410,3 +410,5 @@ html.paged .deck.no-anim, html.paged .doc.no-anim { scroll-behavior: auto; }
 /* link from the main page to a project detail page */
 .more { font-weight: 700; font-size: var(--step-small); color: var(--steel); text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; white-space: nowrap; }
 .more:hover { color: var(--steel-dark); }
+
+.path dd .k { display: inline-block; min-width: 5.2em; margin-right: 6px; font-weight: 700; color: var(--muted); font-size: 0.875em; }
