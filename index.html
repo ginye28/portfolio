@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;700;900&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
 <script>(function(d){d.classList.add('js');if(matchMedia('(min-width:901px) and (min-height:540px)').matches)d.classList.add('paged')})(document.documentElement)</script>
-<link rel="stylesheet" href="styles.css?v=16">
+<link rel="stylesheet" href="styles.css?v=17">
 </head>
 <body id="top">
 
@@ -66,7 +66,7 @@
               <h3 id="path-h">과정과 프로젝트</h3>
               <dl>
                 <div><dt>풀스택 과정</dt><dd>Spring Boot·MyBatis API와 React 화면을 만들고, 개인 프로젝트 streaming-platform은 Claude Code와 함께 개발해 배포·운영했습니다.</dd></div>
-                <div><dt>SKT ALEPH 보안 과정</dt><dd>인증과 패스키(WebAuthn)를 만들고, 막혀야 할 요청이 거절되는지 직접 확인했습니다. 과제 1~13을 모두 제출해 출석우수상을 받았습니다.</dd></div>
+                <div><dt>SKT ALEPH 보안 과정</dt><dd>인증과 패스키 로그인을 AI와 함께 구현하고, 막혀야 할 요청이 거절되는지 직접 확인했습니다. 과제 1~13을 모두 제출해 출석우수상을 받았습니다.</dd></div>
                 <div><dt>Florography · 국비 팀 5인</dt><dd>속마음 편지 기능의 API와 화면을 맡았습니다. <a class="more" href="/p/flora">상세 보기</a></dd></div>
                 <div><dt>NEXUS WORK · 팀 4인</dt><dd>팀장으로 n8n 자동화와 AI 판정 노드를 맡았습니다. <a class="more" href="/p/nexus">상세 보기</a></dd></div>
               </dl>
@@ -96,8 +96,8 @@
       <article class="sys nofig">
         <div class="sys-text">
           <h3>streaming-platform</h3>
-          <p class="metric">수업 약 13명 사용</p>
-          <p>방송·채팅·구독·후원·다시보기를 갖춘 라이브 스트리밍 웹 서비스입니다. Claude Code와 함께 개발하고, 커밋 공동 저자 표기와 CLAUDE.md 규칙으로 AI 사용 범위를 기록했습니다. 저는 기능 방향 결정, 제보 수집, 측정 진행과 결과 확인, 운영 사이트 점검을 맡았습니다.</p>
+          <p class="metric">수업에서 사용 · 운영 배포</p>
+          <p>방송·채팅·구독·후원·다시보기를 갖춘 라이브 스트리밍 웹 서비스입니다. Claude Code와 함께 개발하고, 커밋 공동 저자 표기와 CLAUDE.md 규칙으로 AI 사용 범위를 기록했습니다. 저는 기능 방향 결정, 사용자 피드백 수집, 측정 진행과 결과 확인, 운영 사이트 점검을 맡았습니다.</p>
           <a class="btn" href="https://sp-web.vercel.app" target="_blank" rel="noopener">배포 화면 열기 ↗</a>
           <p class="note">무료 호스팅이라 첫 접속은 서버가 깨어나는 데 30초 넘게 걸릴 수 있습니다.</p>
           <a class="btn" href="https://github.com/ginye28/streaming-platform" target="_blank" rel="noopener">GitHub 저장소 ↗</a>
@@ -106,7 +106,7 @@
         <dl class="traits">
           <div><dt>기술</dt><dd>Java 21, Spring Boot, React 19, MySQL</dd></div>
           <div><dt>검증</dt><dd>PR마다 테스트·스키마 검증·CodeQL·Docker 빌드가 도는 CI</dd></div>
-          <div><dt>측정</dt><dd>영상 지연 7초 안팎 → 종단 1.6~1.7초(로컬 측정)</dd></div>
+          <div><dt>측정</dt><dd>영상 지연 7초 안팎 → 1.6~1.7초(로컬 측정)</dd></div>
         </dl>
       </article>
       </div>
@@ -196,15 +196,15 @@
       <div class="slide">
       <article class="finding">
         <header>
-          <h3>수업 약 13명이 쓰던 중 나온 영상 지연을 측정으로 좁혀 고침</h3>
+          <h3>영상 지연 피드백을 측정으로 좁혀 원인부터 고침</h3>
           <p class="chip ok">해결</p>
         </header>
-        <p class="where">streaming-platform · 개인 프로젝트 · 영상이 7초 안팎 늦다는 제보</p>
+        <p class="where">streaming-platform · 개인 프로젝트 · 영상이 7초 안팎 늦는다는 사용자 피드백을 바탕으로 측정</p>
         <div class="f-grid solo">
           <dl class="f-text">
-            <dt>원인</dt><dd>설정을 바꾸기 전에 로컬에서 같은 상황을 재현해 영상 조각의 길이와 재생기가 따라가는 위치부터 쟀습니다. 조각 길이는 서버 설정이 아니라 Chrome이 보내는 키프레임 간격이 정했고, 재생기는 기본값으로 조각 몇 개 뒤를 따라가고 있었습니다.</dd>
-            <dt>조치</dt><dd>재생기 설정을 줄여도 조각이 닫혀야 받는 방식의 한계가 남아, 조각 없이 바로 흘리는 저지연 경로를 추가했습니다. 운영 서버 한도를 흉내 낸 로컬 Docker에서 부하 시험을 하자 중계 스레드가 죽는 문제 같은 결함이 더 나와 모두 고쳤습니다.</dd>
-            <dt>결과</dt><dd>같은 조건으로 다시 잰 종단 지연은 1.6~1.7초입니다(로컬 측정). 운영에서도 같은 기준으로 볼 수 있게 시청 화면에 지연 계기판을 두었습니다.</dd>
+            <dt>원인</dt><dd>추측으로 고치지 않고 로컬에서 같은 상황을 재현해 영상 조각의 길이와 재생기가 따라가는 위치를 측정했고, 조각 길이는 Chrome이 보내는 키프레임 간격이 정하며 재생기는 기본값으로 조각 몇 개 뒤를 따라간다는 원인을 확인했습니다.</dd>
+            <dt>조치</dt><dd>설정을 줄여도 조각이 닫혀야 전송되는 한계가 남아 Claude Code가 조각 없이 바로 전달하는 저지연 경로를 구현했고, 저는 측정으로 효과를 확인했습니다. 운영 서버 한도를 본뜬 Docker 부하 테스트에서 중계 스레드 종료 등 결함 3종을 추가로 찾아 수정했습니다.</dd>
+            <dt>결과</dt><dd>같은 조건으로 다시 측정한 지연은 로컬 기준 1.6~1.7초였습니다. 운영에서도 같은 기준으로 확인할 수 있도록 시청 화면에 지연 계기판을 두었습니다.</dd>
           </dl>
         </div>
       </article>
@@ -219,7 +219,7 @@
         <p class="where">streaming-platform · 운영 배포</p>
         <div class="f-grid solo">
           <dl class="f-text">
-            <dt>원인</dt><dd>CI는 MySQL, 운영은 TiDB로 환경이 달랐고, 운영 로그에는 정렬 규칙 충돌(Illegal mix of collations) 기록이 있었습니다.</dd>
+            <dt>원인</dt><dd>CI는 MySQL, 운영은 TiDB로 환경이 달랐고, 운영 로그에는 정렬 규칙 충돌 오류 기록이 있었습니다.</dd>
             <dt>조치</dt><dd>비교하는 쪽에 COLLATE를 명시했고, 실패 기록이 남아 있어도 다음 배포에서 자동으로 정리하고 다시 적용하는 장치와 테스트를 더했습니다.</dd>
             <dt>결과</dt><dd>같은 일이 생겨도 운영 DB를 손으로 고치지 않게 했고, 증상·원인·해결·앞으로 지킬 규칙을 문제 해결 문서에 남겼습니다.</dd>
           </dl>
