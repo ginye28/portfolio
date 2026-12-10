@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NEXUS WORK 상세 — 진혜정 포트폴리오</title>
+<meta name="description" content="사내 포털 하드닝과 보안 관제 자동화 팀 프로젝트. 개요, 기술스택 버전, 담당 파트, 수치로 정리한 성과.">
+<meta property="og:title" content="NEXUS WORK 상세 — 진혜정 포트폴리오">
+<meta property="og:description" content="사내 포털 하드닝과 보안 관제 자동화 팀 프로젝트. 개요, 기술스택 버전, 담당 파트, 수치로 정리한 성과.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://portfolio-ginye.vercel.app/p/nexus">
+<meta property="og:image" content="https://portfolio-ginye.vercel.app/images/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://portfolio-ginye.vercel.app/p/nexus">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%232f5d8a'/%3E%3Ctext x='16' y='23' font-size='20' text-anchor='middle' fill='%23f4f2ee' font-family='sans-serif' font-weight='700'%3E%EC%A7%84%3C/text%3E%3C/svg%3E">
+<meta name="theme-color" content="#f4f2ee">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;700;900&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css?v=16">
+</head>
+<body class="pj-page">
+<header class="pj-top">
+  <a class="brand" href="/">진혜정</a>
+  <a class="pj-back" href="/#systems">포트폴리오로 돌아가기</a>
+</header>
+<main class="pj">
+  <section class="pj-head" aria-labelledby="pj-h">
+    <h1 id="pj-h">NEXUS WORK</h1>
+    <p class="pj-lead">사내 포털의 앱과 DB를 하드닝하고, 탐지부터 관리자 승인과 IP 차단까지 자동화한 보안 관제 팀 프로젝트입니다.</p>
+    <dl class="pj-meta"><div><dt>작업 기간</dt><dd>2026.10.17 ~ 2026.11.06 · 팀 발표까지</dd></div><div><dt>작업 인원</dt><dd>4명, 팀장</dd></div><div><dt>역할</dt><dd>팀장, 자동 대응 워크플로·상황판·통합 점검 담당, 공격 시연 담당</dd></div><div><dt>링크</dt><dd><a href="https://github.com/stulss/nexus-work" target="_blank" rel="noopener">팀 저장소 ↗</a> <a href="https://github.com/ginye28/nexus-integrated" target="_blank" rel="noopener">개인 재현 저장소 ↗</a></dd></div></dl>
+  </section>
+
+  <section class="pj-sec" aria-labelledby="s-ov">
+    <h2 id="s-ov">개요</h2>
+    <dl class="pj-rows"><div><dt>소개</dt><dd>그룹웨어·ERP·AI 챗봇을 갖춘 사내 포털의 앱과 DB를 하드닝하고, 공격 탐지부터 관리자 승인과 IP 차단까지 이어지는 보안 관제 흐름을 구성한 프로젝트입니다. 포털에서 발생한 공격 로그를 Graylog가 12개 규칙으로 탐지하고, n8n이 분류·티켓 발행·AI 판정을 거쳐 관리자 승인 후 차단합니다.</dd></div><div><dt>필요성</dt><dd>보안 이벤트를 사람이 수작업으로 처리하면 대응이 늦어집니다. 탐지·판정·조치를 자동화하되 최종 집행은 관리자 승인을 거치도록 해, 오탐으로 인한 서비스 영향을 막는 것을 목표로 했습니다.</dd></div><div><dt>발표 이후</dt><dd>팀 구성을 Docker로 한 대에 통합한 개인 재현 환경에서 시나리오를 다시 실행해 탐지·차단 시간을 실측했습니다.</dd></div></dl>
+  </section>
+
+  <section class="pj-sec" aria-labelledby="s-st">
+    <h2 id="s-st">기술스택</h2>
+    <div>
+      <dl class="pj-rows pj-stack"><div><dt>백엔드</dt><dd>Python 3.12, Flask 3.1.3, Flask-SocketIO 5.7.0, PyMySQL 1.2.3, argon2-cffi 25.1.0, waitress 3.0.2</dd></div><div><dt>프론트엔드</dt><dd>Flask 서버 렌더링 템플릿, 별도 프론트엔드 프레임워크는 사용하지 않았습니다.</dd></div><div><dt>DB</dt><dd>MySQL 8.4</dd></div><div><dt>보안·관제</dt><dd>Graylog 6.1.16(MongoDB 6.0, OpenSearch 2.15.0), Wazuh 4.9.0, Suricata, ntopng, pfSense CE 2.7.2</dd></div><div><dt>자동화</dt><dd>n8n 2.46.6, Groq API 기반 AI 판정, Discord 알림</dd></div><div><dt>배포·환경</dt><dd>Docker Compose(HAProxy 2.9 포함 컨테이너 10여 종), QEMU 기반 pfSense</dd></div><div><dt>협업</dt><dd>GitHub 팀 저장소, 활동일지 기반 작업 기록, pytest 9.1.1</dd></div></dl>
+      <p class="pj-note">기술스택은 팀 전체 구성 기준이며, 제가 맡은 부분은 담당 파트에 적었습니다.</p>
+    </div>
+  </section>
+
+  <section class="pj-sec" aria-labelledby="s-ro">
+    <h2 id="s-ro">담당 파트</h2>
+    <ul class="pj-list"><li><b>자동 대응 워크플로 구현</b> 계정 잠금, 세션 종료, 해제 절차, 티켓 4종(상태 흐름과 권한 검증 포함)을 구현했습니다.</li><li><b>AI 판정 단계 설계</b> 기존 50노드 워크플로를 분석해 AI 심층 판정과 시간대 게이트를 추가하는 구조로 재설계했고, 주간 승인 후 집행을 DB 스키마 변경 없이 구현했습니다.</li><li><b>공격 시연과 보안 점검</b> 공격 시연 담당으로 Kali 공격 점검 체크리스트(SQL 인젝션, IDOR, CSRF, XSS, 업로드)를 실제 라우트 기준으로 작성·정정했습니다. nmap 전체 포트 스캔, 로그인 연속 실패 차단, IP 위장 우회 시도, CSRF·보안 헤더 시험을 직접 진행했습니다.</li><li><b>탐지 규칙 보완</b> 디코이 이벤트 정의를 신설하고 규칙을 확장했으며, 정규화 노드 규칙을 추가했습니다.</li><li><b>코드 기여</b> 팀 저장소 PR #28을 병합했습니다. 보안 모드 전환 경로 3개를 단일 기준으로 통일한 변경으로, 5개 파일에 +209/-82입니다.</li><li><b>개인 재현 환경</b> 팀 구성을 Docker로 한 대에 통합하고 시나리오 재현·점검 스크립트를 작성했습니다. 구성과 검증에는 Claude Code를 활용했고, 결과는 직접 실행해 확인했습니다.</li></ul>
+  </section>
+
+  <section class="pj-sec" aria-labelledby="s-re">
+    <h2 id="s-re">주요 성과</h2>
+    <div class="pj-results"><h3>성능 실측</h3><ul class="pj-list"><li>공격 발생부터 Graylog 탐지까지 <b>4~39초</b>, 알림 저장까지 <b>7~40초</b>, AI 판정까지 <b>42~121초</b>.</li><li>관리자 승인 후 공격 PC 차단까지 <b>0.3초</b>, 의심 계정 잠금 반영 <b>0.2초</b>.</li><li>설치 확인 스크립트 <b>7개 항목 전부 통과</b>, 자동 분류 사전 검증 <b>13건 중 13건 일치</b>.</li><li>위 수치는 개인 재현 환경에서 2026년 11월에 측정했습니다. 팀 검증은 모의 실행 기준이고, 실제 차단 확인은 개인 재현 환경에서 진행했습니다.</li></ul><h3>트러블슈팅</h3><ul class="pj-list"><li>nmap 전체 포트 스캔으로 외부에 열린 서비스 포트(n8n·Graylog·DB·Ollama 등)를 발견해 팀에 조치를 요청했고, 이후 방화벽 규칙으로 접근이 제한됐습니다.</li><li>Groq에서 지원이 종료된 판정 모델을 발견해 다른 모델로 교체한 뒤, 목업 6건으로 다시 시험해 AI 판정이 정상 호출되는 것을 확인했습니다.</li><li>Graylog 규칙 R5가 서버 오류로 한 번도 작동하지 않았던 원인을 규명하고, 별도 규칙으로 교차 검증했습니다.</li><li>규칙 R10의 와일드카드 쿼리가 목록 페이지 요청을 잡지 못하는 문제를 직접 재현해 팀에 보고했고, 쿼리를 넓혀 IDOR 거부 기록까지 탐지하게 했습니다.</li><li>디코이 이벤트가 R8과 달라 티켓이 발행되지 않던 오라벨링과, IDOR 거부 요청이 어떤 규칙에도 걸리지 않던 공백을 발견해 이벤트 정의를 신설하고 쿼리를 확장했습니다.</li><li>설치에 실패한 외부 가드레일 라이브러리(의존성 80개)를 직접 설치 검증한 뒤 의존성 없는 경량 모듈로 대체하고, 단위 테스트 <b>20건</b>을 작성했습니다.</li><li>n8n 2.x에서 조회 조건이 항상 거짓이 되는 문제를 MySQL 일반 로그로 추적해 원인을 확인했습니다.</li></ul><h3>개선과 검증</h3><ul class="pj-list"><li>팀 포털 자동 시험의 실패 <b>15건</b>을 원인별로 분류하고(시험이 현재 동작을 따라가지 못한 경우와 실제 결함), 개인 포크 브랜치에서 수정해 전체 통과를 확인했습니다.</li><li>포털 로그인 연속 실패 시 자동 IP 차단(403)이 실제로 동작함을 확인했고, 위장 헤더 우회 시도 <b>6종</b>이 모두 차단됨을 확인했습니다.</li></ul></div>
+  </section>
+
+  <nav class="pj-more" aria-label="다른 프로젝트">
+    <p>다른 프로젝트</p>
+    <a href="/p/sp"><span>streaming-platform</span><b aria-hidden="true">↗</b></a><a href="/p/flora"><span>Florography</span><b aria-hidden="true">↗</b></a>
+  </nav>
+</main>
+</body>
+</html>

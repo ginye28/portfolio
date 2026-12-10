@@ -360,3 +360,53 @@ html.paged .deck.no-anim, html.paged .doc.no-anim { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition-duration: 0.01ms !important; }
   .js .rise { opacity: 1; transform: none; }
 }
+
+
+/* ---------- project detail pages (p/*.html) ---------- */
+.pj-page { background: var(--paper); }
+.pj-top { max-width: 1080px; margin: 0 auto; padding: 28px var(--pad) 0; display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; }
+.pj-top .brand { font-size: 1.75rem; }
+.pj-back { font-size: var(--step-small); font-weight: 700; color: var(--steel); text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+.pj-back:hover { color: var(--steel-dark); }
+.pj { max-width: 1080px; margin: 0 auto; padding: 0 var(--pad) clamp(64px, 9vw, 120px); }
+.pj-head { margin-top: clamp(36px, 7vw, 80px); padding-bottom: clamp(28px, 4vw, 44px); border-bottom: 2px solid var(--ink); }
+.pj-head h1 { font-size: clamp(2.5rem, 1.2rem + 4.8vw, 4.75rem); line-height: 1.08; letter-spacing: -0.05em; font-weight: 900; }
+.pj-lead { margin-top: 18px; max-width: 30em; font-size: var(--step-lead); line-height: 1.55; color: var(--muted); }
+.pj-meta { margin-top: clamp(24px, 3.4vw, 40px); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(24px, 4vw, 64px); }
+.pj-meta > div { padding: 12px 0; border-top: 1px solid #cdc8bc; }
+.pj-meta dt { font-size: var(--step-small); font-weight: 700; color: var(--steel); }
+.pj-meta dd { margin-top: 2px; }
+.pj-meta a, .pj-note a { font-weight: 700; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; margin-right: 14px; white-space: nowrap; }
+.pj-meta a:hover { color: var(--steel); }
+
+.pj-sec { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); column-gap: clamp(24px, 4vw, 64px); padding: clamp(32px, 5vw, 56px) 0; border-bottom: 1px solid #cdc8bc; }
+.pj-sec h2 { font-size: clamp(1.375rem, 1.05rem + 1vw, 1.875rem); line-height: 1.3; }
+.pj-rows > div { display: grid; grid-template-columns: 7.5em minmax(0, 1fr); column-gap: 20px; padding: 14px 0; border-top: 1px solid #cdc8bc; }
+.pj-rows > div:first-child { border-top: 0; padding-top: 0; }
+.pj-rows dt { font-weight: 700; color: var(--steel); font-size: var(--step-small); padding-top: 0.2em; }
+.pj-rows dd { max-width: 40em; }
+.pj-stack dd { font-size: 0.9688rem; }
+.pj-note { margin-top: 14px; color: var(--muted); font-size: var(--step-small); }
+
+.pj-list li { position: relative; padding-left: 20px; margin-top: 14px; max-width: 42em; }
+.pj-list li:first-child { margin-top: 0; }
+.pj-list li::before { content: ""; position: absolute; left: 0; top: 0.72em; width: 8px; height: 3px; background: var(--steel); }
+.pj-list b { font-weight: 700; }
+.pj-results h3 { font-size: var(--step-small); font-family: var(--sans); letter-spacing: 0; color: var(--steel); margin: 32px 0 12px; }
+.pj-results h3:first-child { margin-top: 0; }
+.pj-results .pj-list li b { font-variant-numeric: tabular-nums; background: var(--surface-2); padding: 0 3px; }
+
+.pj-more { margin-top: clamp(40px, 6vw, 72px); display: flex; flex-direction: column; gap: 6px; }
+.pj-more p { font-size: var(--step-small); font-weight: 700; color: var(--muted); margin-bottom: 6px; }
+.pj-more a { display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: 18px 24px; background: var(--surface); font-family: var(--serif); font-weight: 700; font-size: clamp(1.25rem, 1rem + 1vw, 1.75rem); letter-spacing: -0.04em; transition: background-color 0.25s var(--ease), color 0.25s var(--ease); }
+.pj-more a:hover { background: var(--steel); color: var(--paper); }
+
+@media (max-width: 760px) {
+  .pj-sec { grid-template-columns: 1fr; row-gap: 18px; }
+  .pj-meta { grid-template-columns: 1fr; }
+  .pj-rows > div { grid-template-columns: 1fr; row-gap: 2px; }
+}
+
+/* link from the main page to a project detail page */
+.more { font-weight: 700; font-size: var(--step-small); color: var(--steel); text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; white-space: nowrap; }
+.more:hover { color: var(--steel-dark); }
